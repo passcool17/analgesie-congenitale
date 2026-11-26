@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Comprendre l’insensibilité congénitale à la douleur",
+  "short_name": "Comprendre l’ICD",
+  "description": "Fiches claires en français pour les familles et les proches : causes, symptômes, prise en charge, vivre avec, lexique, quiz et sources.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf6ef",
+  "theme_color": "#17636a",
+  "categories": ["health", "education", "medical"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Rechercher", "url": "./#/recherche", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Lexique", "url": "./#/lexique", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Quiz", "url": "./#/quiz", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Sources", "url": "./#/sources", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
