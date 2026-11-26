@@ -4,7 +4,7 @@ import { LEXIQUE } from './lexique.js';
 import { QUIZ } from './quiz.js';
 import { ILLU, art } from './art.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.1.1';
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const srcIndex = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));

@@ -124,6 +124,33 @@ for (const [route, sel] of [['', '.btn,.card,.tile,.tabs a,.brand,input[type=sea
 }
 ok(small.length === 0, 'cibles tactiles >= 44 px : ' + small.slice(0, 5).join(' | '));
 
+// 8b. le centre de chaque gloss / citation appartient à l’élément (toutes les fiches)
+const miss = [];
+for (const id of ids) {
+  await go('#/fiche/' + id);
+  await page.$$eval('details', (ds) => ds.forEach((d) => { d.open = true; }));
+  const n = await page.locator('button.gloss, a.cite').count();
+  for (let i = 0; i < n; i++) {
+    const loc = page.locator('button.gloss, a.cite').nth(i);
+    await loc.evaluate((e) => {
+      const header = 64, footer = 88;
+      const b0 = e.getBoundingClientRect();
+      const cy = b0.top + b0.height / 2;
+      const mid = header + (innerHeight - footer - header) / 2;
+      if (cy < header || cy > innerHeight - footer) window.scrollBy(0, cy - mid);
+    });
+    const r = await loc.evaluate((e) => {
+      const b = e.getBoundingClientRect();
+      const x = b.left + b.width / 2, y = b.top + b.height / 2;
+      const top = document.elementFromPoint(x, y);
+      return { ok: !!(top && (top === e || e.contains(top))), t: (e.textContent || '').trim().slice(0, 40), w: +b.width.toFixed(2), h: +b.height.toFixed(2), cls: e.className, hit: top ? ((top.className || '') + ' ' + top.tagName).trim() : 'null' };
+    });
+    if (!r.ok) miss.push(`${id} «${r.t}» ${r.w}x${r.h} -> ${r.hit}`);
+    if (r.w < 44 || r.h < 44) miss.push(`${id} «${r.t}» ${r.cls} ${r.w}x${r.h} < 44`);
+  }
+}
+ok(miss.length === 0, 'elementFromPoint au centre = l’élément : ' + miss.slice(0, 6).join(' | '));
+
 // 9. manifeste + installabilité
 const mres = await page.request.get(BASE + 'manifest.webmanifest'); const man = await mres.json();
 ok(mres.status() === 200 && man.display === 'standalone' && man.lang === 'fr' && man.name && man.short_name, 'manifeste : champs de base');

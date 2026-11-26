@@ -1,5 +1,5 @@
 /* Comprendre l’ICD : service worker versionné. Changer VERSION à chaque publication. */
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const CACHE = `icd-${VERSION}`;
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/content.js', 'js/sources.js', 'js/lexique.js', 'js/quiz.js', 'js/art.js',

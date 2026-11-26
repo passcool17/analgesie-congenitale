@@ -6,7 +6,7 @@ Application web mobile (PWA) en français pour les **familles et les proches** d
 
 ## État
 
-Version **1.1.0** (26 nov. 2026 : illustrations d’Atelier assets). HTML, CSS et JavaScript simples, sans étape de build. Pensée pour le Samsung Galaxy S20 FE (412×915), installable, fonctionne hors ligne après la première visite. Mode sombre automatique.
+Version **1.1.1** (26 nov. 2026 : cibles du lexique et des citations sans chevauchement). HTML, CSS et JavaScript simples, sans étape de build. Pensée pour le Samsung Galaxy S20 FE (412×915), installable, fonctionne hors ligne après la première visite. Mode sombre automatique.
 
 ## Fonctions
 
@@ -66,6 +66,10 @@ Livrées par « Atelier assets · 2D & 3D » le 26 nov. 2026. Style plat, calme,
 | `img/sources.webp` | 960×320 | Bannière Sources : loupe et dossier. |
 
 Les tuiles de l’accueil (Lexique, Quiz, Sources) gardent un petit SVG. Pour changer une image : remplacer le fichier, éventuellement l’`alt` dans `js/art.js`, et monter `VERSION` dans `js/app.js` et `sw.js`.
+
+## Changements 1.1.1
+
+- Les zones tactiles des mots du lexique ne se chevauchent plus d’une ligne à l’autre (interligne plus haut, padding vertical limité). Les citations `[n]` font au moins 44 px de large.
 
 ## Changements 1.1.0
 

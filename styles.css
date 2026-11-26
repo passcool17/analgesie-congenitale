@@ -16,7 +16,7 @@
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + var(--s3)); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + var(--s3)); scroll-padding-bottom: calc(var(--nav-h) + var(--s3) + env(safe-area-inset-bottom, 0px)); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 var(--sans); min-height: 100dvh; overflow-wrap: anywhere; }
 h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; }
 h1 { font-size: clamp(1.6rem, 6.4vw, 2.1rem); }
@@ -78,12 +78,14 @@ main:focus { outline: none; }
 .retenir h2 { font-size: 1.1rem; margin-bottom: var(--s2); }
 .prose h3 { margin: var(--s5) 0 var(--s2); }
 .prose > p, .prose > div > p { max-width: 62ch; }
+/* Interligne assez haut pour des cibles de 44 px qui ne se chevauchent pas. */
+.prose p, .prose li, .note p, .faq-a p, .gene .list li, .check-list label { line-height: 2.85; }
 .list { margin: 0 0 var(--s3); padding-left: 1.25rem; } .list li { margin: 0 0 var(--s2); padding-left: .15rem; } .list li::marker { color: var(--brand); }
 .note { background: var(--tint); border-radius: var(--r); padding: var(--s3) var(--s4); margin: var(--s4) 0; } .note p { margin: 0; }
 .cites { font-size: .8rem; white-space: nowrap; } .cites-line { font-size: .85rem; color: var(--muted); margin: 0 0 var(--s3); }
-a.cite { position: relative; display: inline-block; padding: 12px 14px; margin: -12px -11px; color: var(--brand); font-weight: 700; text-decoration: none; }
+a.cite { position: relative; display: inline-block; box-sizing: border-box; min-inline-size: 44px; min-height: 44px; padding: 0 8px; margin: 0; line-height: 44px; color: var(--brand); font-weight: 700; text-decoration: none; text-align: center; vertical-align: middle; }
 a.cite:hover, a.cite:focus-visible { text-decoration: underline; }
-button.gloss { all: unset; position: relative; cursor: pointer; color: inherit; font: inherit; text-decoration: underline dotted var(--brand) 2px; text-underline-offset: .22em; padding: 14px 8px; margin: -14px -8px; }
+button.gloss { all: unset; position: relative; display: inline-block; box-sizing: border-box; cursor: pointer; color: inherit; font: inherit; text-decoration: underline dotted var(--brand) 2px; text-underline-offset: .22em; min-height: 44px; min-inline-size: 44px; padding: 0 8px; margin: 0 -8px; line-height: 44px; vertical-align: middle; white-space: nowrap; }
 button.gloss:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-radius: .2rem; }
 .genes { display: grid; gap: var(--s3); margin: var(--s3) 0; }
 .gene { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3) var(--s4); }
