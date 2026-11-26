@@ -6,7 +6,7 @@ Application web mobile (PWA) en français pour les **familles et les proches** d
 
 ## État
 
-Version **1.0.0** (26 nov. 2026). HTML, CSS et JavaScript simples, sans étape de build. Pensée pour le Samsung Galaxy S20 FE (412×915), installable, fonctionne hors ligne après la première visite. Mode sombre automatique.
+Version **1.1.0** (26 nov. 2026 : illustrations d’Atelier assets). HTML, CSS et JavaScript simples, sans étape de build. Pensée pour le Samsung Galaxy S20 FE (412×915), installable, fonctionne hors ligne après la première visite. Mode sombre automatique.
 
 ## Fonctions
 
@@ -27,7 +27,7 @@ Version **1.0.0** (26 nov. 2026). HTML, CSS et JavaScript simples, sans étape d
 | `js/content.js` | **Le texte des 9 fiches.** `s: [...]` = sources citées pour le bloc. |
 | `js/sources.js` | **Les 16 sources.** L’ordre donne le numéro `[n]`. |
 | `js/lexique.js`, `js/quiz.js` | Lexique et quiz. |
-| `js/art.js` | Illustrations de remplacement (SVG en ligne) et emplacement des vraies images. |
+| `js/art.js` | Illustrations WebP (et SVG de remplacement si `pret` est false). |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Installation et hors ligne. |
 | `tests/e2e.mjs`, `tests/liens.mjs` | Tests Playwright et vérification des liens. |
 
@@ -45,28 +45,36 @@ Limite connue : les pages NCBI (GeneReviews) affichent un contrôle anti-robot a
 - `node tests/liens.mjs` : chaque lien de `js/sources.js` répond 200 dans Chrome.
 - Depuis ce dossier : `npm install` une fois, puis un petit serveur (`python3 -m http.server 38417`).
 
-## Illustrations demandées à « Atelier assets · 2D & 3D »
+## Illustrations (v1.1.0)
 
-Style : calme, doux, chaleureux, plat ou aquarelle légère, sans sang, sans blessure visible, sans enfant en danger. Palette : vert sarcelle `#17636A`, crème `#FAF6EF`, touches de sable `#E8C9A0`. Format **WebP**, moins de 120 Ko chacune, déposées dans `img/`. Les images sont décoratives (`alt=""`). Pour les activer : mettre `pret: true` dans `js/art.js` (la mise en page ne bouge pas) et monter `VERSION` (app + `sw.js`, et ajouter les fichiers à `CORE` dans `sw.js`).
+Livrées par « Atelier assets · 2D & 3D » le 26 nov. 2026. Style plat, calme, sans texte, sans plaie ni sang. Palette sarcelle `#17636A`, crème `#FAF6EF`, sable `#E8C9A0`. WebP de moins de 120 Ko, dans `img/`, listées dans `CORE` du service worker. Chaque image a un texte `alt` en français. L’accueil charge le hero en priorité (`fetchpriority="high"`) ; les autres sont en `loading="lazy"`.
 
 | Fichier | Taille | Sujet |
 |---|---|---|
-| `img/hero.webp` | 1080×720 | Accueil : une famille de dos qui se tient la main, lumière douce, bouclier discret. |
-| `img/definition.webp` | 960×540 | Livre ouvert ou main posée sur une épaule, geste de soin. |
-| `img/causes.webp` | 960×540 | Double hélice d’ADN stylisée, arbre généalogique simple. |
-| `img/symptomes.webp` | 960×540 | Silhouette d’enfant avec un halo doux, sans blessure. |
-| `img/complications.webp` | 960×540 | Articulation stylisée (os et cartilage) en vue schématique, sans sang. |
-| `img/diagnostic.webp` | 960×540 | Loupe, dossier médical et petit test génétique schématique. |
-| `img/prise-en-charge.webp` | 960×540 | Équipe de soins (silhouettes) autour d’un enfant, bouclier de protection. |
-| `img/vivre-avec.webp` | 960×540 | Maison douce avec un cœur, parent et enfant qui vérifient une main ensemble. |
-| `img/faq.webp` | 960×540 | Bulles de dialogue amicales. |
-| `img/ressources.webp` | 960×540 | Carte ou boussole avec une épingle, mains qui s’entraident. |
+| `img/hero.webp` | 1080×720 | Accueil : famille de dos qui se tient la main, bouclier discret. |
+| `img/definition.webp` | 960×540 | Livre ouvert et main posée sur l’épaule d’un enfant (tête hors cadrage). |
+| `img/causes.webp` | 960×540 | Double hélice d’ADN et arbre généalogique simple. |
+| `img/symptomes.webp` | 960×540 | Silhouette d’enfant avec un halo doux. |
+| `img/complications.webp` | 960×540 | Articulation du genou, schématique, sans blessure. |
+| `img/diagnostic.webp` | 960×540 | Loupe, dossier et carte à double hélice. |
+| `img/prise-en-charge.webp` | 960×540 | Soignants autour d’un enfant, bouclier. |
+| `img/vivre-avec.webp` | 960×540 | Parent et enfant qui regardent une main, maison au cœur. |
+| `img/faq.webp` | 960×540 | Deux personnes et des bulles de dialogue vides. |
+| `img/ressources.webp` | 960×540 | Carte du monde, épingle, mains tendues. |
+| `img/lexique.webp` | 960×320 | Bannière Lexique : livre ouvert. |
+| `img/quiz.webp` | 960×320 | Bannière Quiz : bulles de dialogue. |
+| `img/sources.webp` | 960×320 | Bannière Sources : loupe et dossier. |
 
-Optionnelles (aujourd’hui des SVG) : bandeaux de 960×320 pour Lexique, Quiz et Sources, et trois vignettes 320×180 pour les tuiles de l’accueil.
+Les tuiles de l’accueil (Lexique, Quiz, Sources) gardent un petit SVG. Pour changer une image : remplacer le fichier, éventuellement l’`alt` dans `js/art.js`, et monter `VERSION` dans `js/app.js` et `sw.js`.
+
+## Changements 1.1.0
+
+- Illustrations WebP intégrées (hero, 9 fiches, 3 bandeaux).
+- Zones tactiles des mots du lexique et des citations `[n]` portées à au moins 44 px.
 
 ## Suite possible
 
-- Illustrations réelles (ci-dessus) et captures d’écran dans le manifeste.
 - Relecture des textes par un professionnel de santé ou un centre de référence, avant diffusion large.
 - Ressources québécoises plus précises (service de génétique médicale, plan d’intervention scolaire) si Pascal en connaît.
 - Relecture du lexique en langage encore plus simple pour les enfants plus âgés.
+- Captures d’écran dans le manifeste.

@@ -81,9 +81,9 @@ main:focus { outline: none; }
 .list { margin: 0 0 var(--s3); padding-left: 1.25rem; } .list li { margin: 0 0 var(--s2); padding-left: .15rem; } .list li::marker { color: var(--brand); }
 .note { background: var(--tint); border-radius: var(--r); padding: var(--s3) var(--s4); margin: var(--s4) 0; } .note p { margin: 0; }
 .cites { font-size: .8rem; white-space: nowrap; } .cites-line { font-size: .85rem; color: var(--muted); margin: 0 0 var(--s3); }
-a.cite { display: inline-block; padding: 12px 3px; margin: -12px 0; color: var(--brand); font-weight: 700; text-decoration: none; }
+a.cite { position: relative; display: inline-block; padding: 12px 14px; margin: -12px -11px; color: var(--brand); font-weight: 700; text-decoration: none; }
 a.cite:hover, a.cite:focus-visible { text-decoration: underline; }
-button.gloss { all: unset; cursor: pointer; color: inherit; font-weight: inherit; text-decoration: underline dotted var(--brand) 2px; text-underline-offset: .22em; }
+button.gloss { all: unset; position: relative; cursor: pointer; color: inherit; font: inherit; text-decoration: underline dotted var(--brand) 2px; text-underline-offset: .22em; padding: 14px 8px; margin: -14px -8px; }
 button.gloss:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-radius: .2rem; }
 .genes { display: grid; gap: var(--s3); margin: var(--s3) 0; }
 .gene { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3) var(--s4); }

@@ -1,16 +1,18 @@
-// Illustrations de remplacement (SVG en ligne). Quand une vraie image est livrée, passer `pret` à true
-// et déposer le fichier dans img/ (voir README) : la mise en page ne bouge pas.
+// Illustrations livrées (WebP). Si pret est false, un SVG de remplacement s’affiche.
 export const ILLU = {
-  hero: { fichier: 'img/hero.webp', w: 1080, h: 720, pret: false, alt: '' },
-  definition: { fichier: 'img/definition.webp', w: 960, h: 540, pret: false, alt: '' },
-  causes: { fichier: 'img/causes.webp', w: 960, h: 540, pret: false, alt: '' },
-  symptomes: { fichier: 'img/symptomes.webp', w: 960, h: 540, pret: false, alt: '' },
-  complications: { fichier: 'img/complications.webp', w: 960, h: 540, pret: false, alt: '' },
-  diagnostic: { fichier: 'img/diagnostic.webp', w: 960, h: 540, pret: false, alt: '' },
-  'prise-en-charge': { fichier: 'img/prise-en-charge.webp', w: 960, h: 540, pret: false, alt: '' },
-  'vivre-avec': { fichier: 'img/vivre-avec.webp', w: 960, h: 540, pret: false, alt: '' },
-  faq: { fichier: 'img/faq.webp', w: 960, h: 540, pret: false, alt: '' },
-  ressources: { fichier: 'img/ressources.webp', w: 960, h: 540, pret: false, alt: '' },
+  hero: { fichier: 'img/hero.webp', w: 1080, h: 720, pret: true, alt: 'Une famille vue de dos : deux adultes et un enfant se tiennent la main sur un chemin clair, entre des collines. Un petit bouclier apparaît dans le ciel.' },
+  definition: { fichier: 'img/definition.webp', w: 960, h: 540, pret: true, alt: 'Un livre ouvert sur une table, et une main d’adulte posée sur l’épaule d’un enfant dont on ne voit pas la tête.' },
+  causes: { fichier: 'img/causes.webp', w: 960, h: 540, pret: true, alt: 'Une double hélice d’ADN à côté d’un arbre généalogique simple, formé de trois cercles reliés.' },
+  symptomes: { fichier: 'img/symptomes.webp', w: 960, h: 540, pret: true, alt: 'Silhouette d’un enfant debout, entourée d’un halo doux.' },
+  complications: { fichier: 'img/complications.webp', w: 960, h: 540, pret: true, alt: 'Schéma d’une articulation du genou, vue de face, sans blessure.' },
+  diagnostic: { fichier: 'img/diagnostic.webp', w: 960, h: 540, pret: true, alt: 'Une loupe, un dossier et une carte illustrée d’une double hélice, posés parmi des plantes.' },
+  'prise-en-charge': { fichier: 'img/prise-en-charge.webp', w: 960, h: 540, pret: true, alt: 'Trois soignants entourent un enfant assis au sol. Un petit bouclier apparaît dans le ciel.' },
+  'vivre-avec': { fichier: 'img/vivre-avec.webp', w: 960, h: 540, pret: true, alt: 'Un parent et un enfant assis par terre devant une maison au toit orné d’un cœur ; le parent tient la main de l’enfant.' },
+  faq: { fichier: 'img/faq.webp', w: 960, h: 540, pret: true, alt: 'Deux personnes de profil, face à face, avec des bulles de dialogue vides entre elles.' },
+  ressources: { fichier: 'img/ressources.webp', w: 960, h: 540, pret: true, alt: 'Une carte du monde avec une épingle au centre, entourée de quatre mains tendues.' },
+  lexique: { fichier: 'img/lexique.webp', w: 960, h: 320, pret: true, alt: 'Un livre ouvert sur une table claire.' },
+  quiz: { fichier: 'img/quiz.webp', w: 960, h: 320, pret: true, alt: 'Plusieurs bulles de dialogue vides, en tons de sarcelle et de sable.' },
+  sources: { fichier: 'img/sources.webp', w: 960, h: 320, pret: true, alt: 'Une loupe, un dossier et une carte illustrée d’une double hélice.' },
 };
 
 const G = {

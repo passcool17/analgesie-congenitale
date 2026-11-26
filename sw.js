@@ -1,9 +1,12 @@
 /* Comprendre l’ICD : service worker versionné. Changer VERSION à chaque publication. */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = `icd-${VERSION}`;
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/app.js', 'js/content.js', 'js/sources.js', 'js/lexique.js', 'js/quiz.js', 'js/art.js',
-  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
+  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
+  'img/hero.webp', 'img/definition.webp', 'img/causes.webp', 'img/symptomes.webp',
+  'img/complications.webp', 'img/diagnostic.webp', 'img/prise-en-charge.webp', 'img/vivre-avec.webp',
+  'img/faq.webp', 'img/ressources.webp', 'img/lexique.webp', 'img/quiz.webp', 'img/sources.webp'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

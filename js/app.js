@@ -4,7 +4,7 @@ import { LEXIQUE } from './lexique.js';
 import { QUIZ } from './quiz.js';
 import { ILLU, art } from './art.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const srcIndex = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
@@ -89,11 +89,15 @@ for (const l of LEXIQUE) for (const id of l.src || []) { (sectionsBySource[id] |
 for (const q of QUIZ) for (const id of q.s || []) { (sectionsBySource[id] ||= []); if (!sectionsBySource[id].includes('quiz')) sectionsBySource[id].push('quiz'); }
 
 /* ---------- illustrations ---------- */
-function figure(id) {
+function figure(id, mini = false) {
   const meta = ILLU[id];
-  const fig = h('figure', { class: `illu illu-${id === 'hero' ? 'hero' : 'section'}`, style: `aspect-ratio:${meta.w}/${meta.h}` });
-  if (meta.pret) fig.append(h('img', { src: meta.fichier, width: meta.w, height: meta.h, alt: meta.alt, loading: id === 'hero' ? 'eager' : 'lazy', decoding: 'async' }));
-  else fig.append(art(id));
+  const fig = h('figure', { class: `illu ${mini ? 'illu-mini' : id === 'hero' ? 'illu-hero' : 'illu-section'}`, style: `aspect-ratio:${meta.w}/${meta.h}` });
+  if (meta.pret) {
+    const attrs = { src: meta.fichier, width: String(meta.w), height: String(meta.h), alt: meta.alt, decoding: 'async' };
+    if (id === 'hero') { attrs.loading = 'eager'; attrs.fetchpriority = 'high'; }
+    else attrs.loading = 'lazy';
+    fig.append(h('img', attrs));
+  } else fig.append(art(id));
   return fig;
 }
 const tileArt = (id) => { const f = h('div', { class: 'tile-art' }); f.append(art(id)); return f; };
@@ -242,7 +246,7 @@ function lexiqueView(focus) {
     h('p', { class: 'muted' }, 'Définitions rédigées pour cette application à partir des sources indiquées et du vocabulaire médical courant.'), footer());
   if (focus && $(`#lex-${focus}`)) { const el = $(`#lex-${focus}`); el.classList.add('hl'); el.scrollIntoView({ block: 'start' }); }
 }
-function figure0(id) { const f = h('div', { class: 'illu illu-mini', style: 'aspect-ratio:16/6' }); f.append(art(id)); return f; }
+function figure0(id) { return figure(id, true); }
 
 /* ---------- recherche ---------- */
 let INDEX = null;

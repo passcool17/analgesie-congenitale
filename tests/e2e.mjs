@@ -117,7 +117,7 @@ ok(secLinks >= 30, `sources : ${secLinks} liens vers des sections`);
 
 // 8. cibles tactiles >= 44 px
 const small = [];
-for (const [route, sel] of [['', '.btn,.card,.tile,.tabs a,.brand,input[type=search]'], ['#/fiche/causes', '.btn,.src-chips a,.crumb a,.tabs a'], ['#/fiche/vivre-avec', '.check-list li,.btn'], ['#/fiche/faq', 'summary'], ['#/fiche/ressources', '.res-link'], ['#/sources', '.sec-chips a,.src-table a.url,.c-t a'], ['#/recherche?q=douleur', '.hit']]) {
+for (const [route, sel] of [['', '.btn,.card,.tile,.tabs a,.brand,input[type=search]'], ['#/fiche/causes', '.btn,.src-chips a,.crumb a,.tabs a,button.gloss,a.cite'], ['#/fiche/vivre-avec', '.check-list li,.btn'], ['#/fiche/faq', 'summary'], ['#/fiche/ressources', '.res-link'], ['#/sources', '.sec-chips a,.src-table a.url,.c-t a'], ['#/recherche?q=douleur', '.hit']]) {
   await go(route);
   const r = await page.$$eval(sel, (els) => els.filter((e) => e.offsetParent).map((e) => { const b = e.getBoundingClientRect(); return { s: e.className || e.tagName, w: Math.round(b.width), h: Math.round(b.height) }; }).filter((x) => x.h < 44 || x.w < 44));
   r.forEach((x) => small.push(`${route} ${x.s} ${x.w}x${x.h}`));
